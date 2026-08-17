@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Side Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2430;
+    --paper:#F7F6F2;
+    --paper-2:#FFFFFF;
+    --slate:#6B7280;
+    --brass:#A9824F;
+    --brass-dim:#C9AE87;
+    --rule:#DEDAD0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans KR', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--brass-dim); color:var(--ink);}
+
+  .container{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,246,242,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:920px; margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .brand span{color:var(--brass);}
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:28px;
+    font-size:14px;
+    color:var(--slate);
+  }
+  nav a{
+    text-decoration:none;
+    position:relative;
+    padding-bottom:2px;
+  }
+  nav a::after{
+    content:'';
+    position:absolute; left:0; bottom:-2px;
+    width:0; height:1px;
+    background:var(--brass);
+    transition:width .25s ease;
+  }
+  nav a:hover{color:var(--ink);}
+  nav a:hover::after{width:100%;}
+
+  .hero{
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--rule);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px; height:1px;
+    background:var(--brass);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(34px, 5vw, 54px);
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--brass);
+    font-weight:400;
+  }
+  .hero-desc{
+    margin-top:26px;
+    max-width:52ch;
+    font-size:17px;
+    color:#3D4552;
+  }
+  .hero-meta{
+    margin-top:40px;
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    font-size:14px;
+    color:var(--slate);
+  }
+  .hero-meta div{border-left:2px solid var(--brass-dim); padding-left:12px;}
+  .hero-meta strong{display:block; color:var(--ink); font-size:15px; font-weight:500;}
+
+  section{padding:72px 0;}
+  section + section{border-top:1px solid var(--rule);}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:44px;
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    font-weight:500;
+  }
+  .section-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--slate);
+    letter-spacing:0.04em;
+  }
+
+  .project{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:28px;
+    padding:28px 0;
+    border-top:1px solid var(--rule);
+    transition:padding-left .25s ease;
+  }
+  .project:first-of-type{border-top:1px solid var(--rule);}
+  .project:hover{padding-left:8px;}
+  .project-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--slate);
+    padding-top:4px;
+  }
+  .project-name{
+    font-family:'Fraunces', serif;
+    font-size:21px;
+    font-weight:500;
+    margin-bottom:8px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .project-name a{
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .project-name a:hover{border-bottom-color:var(--brass);}
+  .project-desc{
+    font-size:15px;
+    color:#3D4552;
+    max-width:56ch;
+  }
+  .tags{
+    margin-top:14px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:4px 9px;
+    border:1px solid var(--rule);
+    border-radius:3px;
+    color:var(--slate);
+    background:var(--paper-2);
+  }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  .about-text p{margin-bottom:16px; font-size:15.5px; color:#3D4552; max-width:56ch;}
+  .stack-list{
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .stack-list li{
+    list-style:none;
+    display:flex; justify-content:space-between;
+    font-size:14px;
+    padding-bottom:9px;
+    border-bottom:1px dashed var(--rule);
+    color:var(--slate);
+  }
+  .stack-list li span:last-child{color:var(--ink); font-family:'IBM Plex Mono', monospace; font-size:12.5px;}
+
+  footer{
+    padding:64px 0 48px;
+    border-top:1px solid var(--rule);
+  }
+  .contact-title{
+    font-family:'Fraunces', serif;
+    font-size:30px;
+    font-weight:500;
+    max-width:16ch;
+    margin-bottom:28px;
+  }
+  .contact-links{
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    border-top:1px solid var(--rule);
+  }
+  .contact-links a{
+    text-decoration:none;
+    flex:1;
+    min-width:160px;
+    padding:20px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:14.5px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .contact-links a:not(:last-child){border-right:1px solid var(--rule); padding-right:16px;}
+  .contact-links a span{color:var(--brass); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+  .contact-links a:hover{color:var(--brass);}
+  .fine-print{
+    margin-top:36px;
+    font-size:12.5px;
+    color:var(--slate);
+  }
+
+  @media (max-width:640px){
+    .nav-inner{padding:14px 20px;}
+    nav ul{gap:16px; font-size:13px;}
+    .hero{padding:64px 0 48px;}
+    .project{grid-template-columns:1fr; gap:8px;}
+    .project-date{padding-top:0;}
+    .about-grid{grid-template-columns:1fr;}
+    .contact-links a{min-width:100%; border-right:none !important;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">eunbee<span>.log</span></div>
+    <nav>
+      <ul>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero" id="top">
+    <div class="eyebrow">Side Projects Log</div>
+    <h1>본업 밖에서<br>만들고 <em>기록</em>합니다</h1>
+    <p class="hero-desc">
+      퇴근 후 시간에 진행한 개인 프로젝트와 사이드 활동을 정리한 공간입니다.
+      코드, 자료조사, 실험적인 시도들을 가볍게 남겨둡니다.
+    </p>
+    <div class="hero-meta">
+      <div><strong>4개</strong>진행 중인 프로젝트</div>
+      <div><strong>2026</strong>시작한 해</div>
+      <div><strong>Seoul, KR</strong>거점 지역</div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <div class="section-title">Projects</div>
+      <div class="section-note">최신순 정렬</div>
+    </div>
+
+    <div class="project">
+      <div class="project-date">2026.08</div>
+      <div>
+        <div class="project-name"><a href="#">부동산 리모델링 단지 비교 트래커</a></div>
+        <div class="project-desc">
+          이주비대출 승계 가능 여부와 로얄동/로얄층 조건을 기준으로 여러 재건축·리모델링 단지를 비교 정리하는 개인용 도구.
+        </div>
+        <div class="tags">
+          <span class="tag">HTML/CSS/JS</span>
+          <span class="tag">Data Tracking</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-date">2026.06</div>
+      <div>
+        <div class="project-name"><a href="#">거래처 우선순위 정리 시트</a></div>
+        <div class="project-desc">
+          담당 지역 거래처를 4단계 등급으로 구조화해 관리 효율을 높인 스프레드시트 기반 시스템.
+        </div>
+        <div class="tags">
+          <span class="tag">Excel</span>
+          <span class="tag">Workflow</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-date">2026.03</div>
+      <div>
+        <div class="project-name"><a href="#">간단 웹 계산기</a></div>
+        <div class="project-desc">
+          HTML/JS 학습을 위한 첫 번째 실습 프로젝트. 기본 사칙연산과 반응형 레이아웃 연습.
+        </div>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Learning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-date">2026.02</div>
+      <div>
+        <div class="project-name"><a href="#">이 포트폴리오 페이지</a></div>
+        <div class="project-desc">
+          지금 보고 계신 이 페이지 자체가 첫 GitHub Pages 배포 프로젝트입니다.
+        </div>
+        <div class="tags">
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <div class="section-title">About</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          평소에는 다른 분야에서 일하지만, 새로운 것을 직접 만들어보는 과정 자체를 좋아해서
+          퇴근 후 시간을 활용해 작은 프로젝트들을 이어가고 있습니다.
+        </p>
+        <p>
+          거창한 결과물보다는 "일단 만들어보고, 배우고, 기록한다"는 태도로
+          이 페이지를 채워나갈 예정입니다.
+        </p>
+      </div>
+      <ul class="stack-list">
+        <li><span>Markup</span><span>HTML / CSS</span></li>
+        <li><span>Logic</span><span>JavaScript</span></li>
+        <li><span>Hosting</span><span>GitHub Pages</span></li>
+        <li><span>Tools</span><span>VS Code</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container" id="contact">
+  <div class="contact-title">같이 이야기 나누고 싶다면</div>
+  <div class="contact-links">
+    <a href="mailto:you@example.com">Email <span>→</span></a>
+    <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub <span>→</span></a>
+    <a href="#top">맨 위로 <span>↑</span></a>
+  </div>
+  <div class="fine-print">© 2026 · Personal side-project log</div>
+</footer>
+
+</body>
+</html>
